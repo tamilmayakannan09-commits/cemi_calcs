@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pH Calculator - ChemCalc</title>
+    <meta name="description" content="Calculate pH value from chemical formula and concentration with visual pH scale.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="index.html" class="back-link">&larr; Home</a>
+        <div class="nav-links">
+            <a href="molecular.html">Molecular Wt</a>
+            <a href="molarity.html">Molarity</a>
+            <a href="massmole.html">Mass-Mole</a>
+            <a href="history.html" class="nav-history">&#128203; History</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title-row">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">&#128167;</div>
+                    <div>
+                        <h1>pH Calculation &amp; Simulation</h1>
+                        <p>Type a chemical formula and its concentration to calculate pH</p>
+                    </div>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="chemInput">Chemical Formula</label>
+                <input type="text" id="chemInput" class="text-input-full" placeholder="e.g. HCl, NaOH, H2SO4, CH3COOH, NH3" autocomplete="off" spellcheck="false">
+                <div class="supported-list" id="chemHint"></div>
+            </div>
+            <div class="input-group" id="concGroup">
+                <label for="concInput">Concentration (mol/L)</label>
+                <div class="input-row">
+                    <input type="text" id="concInput" placeholder="e.g. 0.1 or 1e-4" autocomplete="off">
+                    <button class="btn-primary" id="calcPh" onclick="calculatePH()">Calculate</button>
+                </div>
+            </div>
+            <div class="quick-formulas">
+                <span class="label">Try:</span>
+                <button class="chip" onclick="quickPH('HCl','0.1')">HCl 0.1M</button>
+                <button class="chip" onclick="quickPH('NaOH','0.01')">NaOH 0.01M</button>
+                <button class="chip" onclick="quickPH('CH3COOH','0.1')">Acetic 0.1M</button>
+                <button class="chip" onclick="quickPH('H2SO4','0.05')">H&#8322;SO&#8324; 0.05M</button>
+                <button class="chip" onclick="quickPH('NH3','0.1')">NH&#8323; 0.1M</button>
+            </div>
+            <div id="phResult" class="result-area hidden">
+                <div class="result-card">
+                    <span class="result-label">pH Value</span>
+                    <span class="result-value" id="phValue">&mdash;</span>
+                    <span class="result-unit" id="phNature">&mdash;</span>
+                </div>
+                <div class="ph-bar-container">
+                    <div class="ph-bar">
+                        <div class="ph-marker" id="phMarker"></div>
+                    </div>
+                    <div class="ph-labels">
+                        <span>0 (Acidic)</span><span>7 (Neutral)</span><span>14 (Basic)</span>
+                    </div>
+                </div>
+                <div id="phInfo" class="breakdown"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ChemCalc &mdash; Chemistry Mini Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

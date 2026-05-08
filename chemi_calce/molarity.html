@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molarity & Dilution Calculator - ChemCalc</title>
+    <meta name="description" content="Calculate molarity from mass or solve dilution problems using C1V1 = C2V2.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="index.html" class="back-link">&larr; Home</a>
+        <div class="nav-links">
+            <a href="molecular.html">Molecular Wt</a>
+            <a href="ph.html">pH</a>
+            <a href="massmole.html">Mass-Mole</a>
+            <a href="history.html" class="nav-history">&#128203; History</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title-row">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #059669);">&#9878;</div>
+                    <div>
+                        <h1>Molarity &amp; Dilution Calculator</h1>
+                        <p>Calculate molarity from mass or solve dilution problems</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sub-tab-nav" id="molaritySubTabs">
+                <button class="sub-tab active" data-mode="calc-molarity" onclick="switchMolarityMode('calc-molarity')">Molarity</button>
+                <button class="sub-tab" data-mode="calc-dilution" onclick="switchMolarityMode('calc-dilution')">Dilution (C₁V₁=C₂V₂)</button>
+            </nav>
+
+            <!-- Molarity Mode -->
+            <div class="conc-mode active" id="mode-calc-molarity">
+                <div class="formula-display">M = mass / (Molar Mass × Volume)</div>
+                <div class="input-group">
+                    <label for="molarMassInput">Solute Mass (g)</label>
+                    <input type="text" class="text-input-full" id="molarMassInput" placeholder="e.g. 5.85" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="molarMWInput">Molar Mass of Solute (g/mol)</label>
+                    <div class="input-row">
+                        <input type="text" id="molarMWInput" placeholder="e.g. 58.44 (NaCl)" autocomplete="off">
+                        <button class="btn-secondary" onclick="lookupMW()">Lookup</button>
+                    </div>
+                    <div class="lookup-helper">
+                        <input type="text" id="molarFormulaLookup" class="text-input-full" placeholder="Enter formula to auto-fill molar mass, e.g. NaCl" autocomplete="off" style="margin-top:0.4rem;font-size:0.85rem;padding:0.5rem 0.75rem;">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="molarVolInput">Volume of Solution (L)</label>
+                    <div class="input-row">
+                        <input type="text" id="molarVolInput" placeholder="e.g. 1.0" autocomplete="off">
+                        <button class="btn-primary" onclick="calculateMolarity()">Calculate</button>
+                    </div>
+                </div>
+                <div class="quick-formulas">
+                    <span class="label">Try:</span>
+                    <button class="chip" onclick="quickMolarity(5.85, 58.44, 1)">NaCl 5.85g/1L</button>
+                    <button class="chip" onclick="quickMolarity(4.0, 40.0, 0.5)">NaOH 4g/0.5L</button>
+                    <button class="chip" onclick="quickMolarity(9.8, 98.0, 1)">H₂SO₄ 9.8g/1L</button>
+                    <button class="chip" onclick="quickMolarity(18.0, 180.16, 1)">Glucose 18g/1L</button>
+                </div>
+                <div id="molarityResult" class="result-area hidden">
+                    <div class="result-card">
+                        <span class="result-label">Molarity</span>
+                        <span class="result-value" id="molarityValue">&mdash;</span>
+                        <span class="result-unit">mol/L (M)</span>
+                    </div>
+                    <div id="molarityBreakdown" class="breakdown"></div>
+                </div>
+            </div>
+
+            <!-- Dilution Mode -->
+            <div class="conc-mode" id="mode-calc-dilution">
+                <div class="formula-display">C₁ × V₁ = C₂ × V₂</div>
+                <div class="input-group">
+                    <label for="dilC1">C₁ — Initial Concentration (M)</label>
+                    <input type="text" class="text-input-full" id="dilC1" placeholder="e.g. 1.0" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="dilV1">V₁ — Initial Volume (L)</label>
+                    <input type="text" class="text-input-full" id="dilV1" placeholder="e.g. 0.5" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="dilC2">C₂ — Final Concentration (M)</label>
+                    <input type="text" class="text-input-full" id="dilC2" placeholder="e.g. 0.1" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="dilV2">V₂ — Final Volume (L)</label>
+                    <div class="input-row">
+                        <input type="text" id="dilV2" placeholder="Leave blank to solve" autocomplete="off">
+                        <button class="btn-primary" onclick="calculateDilution()">Solve</button>
+                    </div>
+                </div>
+                <p class="hint-text">Leave <strong>one</strong> field blank — that value will be calculated.</p>
+                <div class="quick-formulas">
+                    <span class="label">Try:</span>
+                    <button class="chip" onclick="quickDilution(1, 0.5, 0.1, '')">1M→0.1M find V₂</button>
+                    <button class="chip" onclick="quickDilution(2, '', 0.5, 1)">Find V₁</button>
+                    <button class="chip" onclick="quickDilution('', 0.25, 0.5, 2)">Find C₁</button>
+                </div>
+                <div id="dilutionResult" class="result-area hidden">
+                    <div class="result-card">
+                        <span class="result-label">Solved Value</span>
+                        <span class="result-value" id="dilutionValue">&mdash;</span>
+                        <span class="result-unit" id="dilutionUnit"></span>
+                    </div>
+                    <div id="dilutionBreakdown" class="breakdown"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ChemCalc &mdash; Chemistry Mini Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
