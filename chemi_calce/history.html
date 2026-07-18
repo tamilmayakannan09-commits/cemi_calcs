@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculation History - ChemCalc</title>
+    <meta name="description" content="View your past chemistry calculations — Molecular Weight, pH, Molarity, and Mass-Mole conversions.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="index.html" class="back-link">&larr; Home</a>
+        <div class="nav-links">
+            <a href="molecular.html">Molecular Wt</a>
+            <a href="ph.html">pH</a>
+            <a href="molarity.html">Molarity</a>
+            <a href="massmole.html">Mass-Mole</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title-row">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">&#128220;</div>
+                    <div>
+                        <h1>Calculation History</h1>
+                        <p>All your past calculations stored locally in your browser</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <nav class="sub-tab-nav" id="historyFilterTabs">
+                <button class="sub-tab active" data-filter="all" onclick="filterHistory('all')">All</button>
+                <button class="sub-tab" data-filter="molecular" onclick="filterHistory('molecular')">Molecular Wt</button>
+                <button class="sub-tab" data-filter="ph" onclick="filterHistory('ph')">pH</button>
+                <button class="sub-tab" data-filter="molarity" onclick="filterHistory('molarity')">Molarity</button>
+                <button class="sub-tab" data-filter="dilution" onclick="filterHistory('dilution')">Dilution</button>
+                <button class="sub-tab" data-filter="massmole" onclick="filterHistory('massmole')">Mass-Mole</button>
+            </nav>
+
+            <!-- Stats Bar -->
+            <div class="history-stats" id="historyStats"></div>
+
+            <!-- History List -->
+            <div id="historyList" class="history-list"></div>
+
+            <!-- Empty State -->
+            <div id="historyEmpty" class="history-empty hidden">
+                <div class="empty-icon">&#128203;</div>
+                <h3>No calculations yet</h3>
+                <p>Your calculation history will appear here. Try one of the calculators!</p>
+                <div class="quick-formulas" style="justify-content:center; margin-top:1rem;">
+                    <a href="molecular.html" class="chip">Molecular Weight</a>
+                    <a href="ph.html" class="chip">pH Calculator</a>
+                    <a href="molarity.html" class="chip">Molarity</a>
+                    <a href="massmole.html" class="chip">Mass-Mole</a>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="history-actions" id="historyActions">
+                <button class="btn-danger" onclick="clearHistory()">&#128465; Clear All History</button>
+                <button class="btn-secondary" onclick="exportHistory()">&#128230; Export as JSON</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ChemCalc &mdash; Chemistry Mini Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Render history on page load
+        document.addEventListener('DOMContentLoaded', () => renderHistory());
+    </script>
+</body>
+</html>

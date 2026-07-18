@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecular Weight Calculator - ChemCalc</title>
+    <meta name="description" content="Calculate the molecular weight of any chemical compound from its formula.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <nav class="page-nav">
+        <a href="index.html" class="back-link">&larr; Home</a>
+        <div class="nav-links">
+            <a href="ph.html">pH</a>
+            <a href="molarity.html">Molarity</a>
+            <a href="massmole.html">Mass-Mole</a>
+            <a href="history.html" class="nav-history">&#128203; History</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="card">
+            <div class="card-header">
+                <div class="card-title-row">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #6c63ff, #4f46e5);">&#129514;</div>
+                    <div>
+                        <h1>Molecular Weight Calculator</h1>
+                        <p>Enter a chemical formula to calculate its molecular mass</p>
+                    </div>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="formulaInput">Chemical Formula</label>
+                <div class="input-row">
+                    <input type="text" id="formulaInput" placeholder="e.g. H2O, C6H12O6, NaCl" autocomplete="off" spellcheck="false">
+                    <button class="btn-primary" id="calcMolWeight" onclick="calculateMolecularWeight()">Calculate</button>
+                </div>
+            </div>
+            <div class="quick-formulas">
+                <span class="label">Try:</span>
+                <button class="chip" onclick="setFormula('H2O')">H&#8322;O</button>
+                <button class="chip" onclick="setFormula('CO2')">CO&#8322;</button>
+                <button class="chip" onclick="setFormula('C6H12O6')">C&#8326;H&#8321;&#8322;O&#8326;</button>
+                <button class="chip" onclick="setFormula('NaCl')">NaCl</button>
+                <button class="chip" onclick="setFormula('C2H5OH')">C&#8322;H&#8325;OH</button>
+                <button class="chip" onclick="setFormula('H2SO4')">H&#8322;SO&#8324;</button>
+            </div>
+            <div id="molResult" class="result-area hidden">
+                <div class="result-card">
+                    <span class="result-label">Molecular Weight</span>
+                    <span class="result-value" id="molWeightValue">&mdash;</span>
+                    <span class="result-unit">g/mol</span>
+                </div>
+                <div id="molBreakdown" class="breakdown"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ChemCalc &mdash; Chemistry Mini Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
