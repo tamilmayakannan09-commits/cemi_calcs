@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemCalc - Chemistry Calculator Suite</title>
+    <meta name="description" content="A comprehensive chemistry calculator suite featuring Molecular Weight, pH, Molarity, Dilution, and Mass-Mole converters.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">&#9879;</span>
+            <h1>Chem<span class="accent">Calc</span></h1>
+        </div>
+        <p class="tagline">Chemistry Calculator Suite </p>
+    </header>
+
+    <main class="home-main">
+        <div class="home-grid">
+            <!-- Molecular Weight -->
+            <a href="molecular.html" class="home-card" id="card-molecular">
+                <div class="home-card-icon" style="background: linear-gradient(135deg, #6c63ff, #4f46e5);">&#129514;</div>
+                <h2>Molecular Weight</h2>
+                <p>Calculate the molecular mass of any chemical compound from its formula.</p>
+                <div class="home-card-tags">
+                    <span>H&#8322;O</span><span>NaCl</span><span>C&#8326;H&#8321;&#8322;O&#8326;</span>
+                </div>
+                <span class="home-card-arrow">&rarr;</span>
+            </a>
+
+            <!-- pH Calculator -->
+            <a href="ph.html" class="home-card" id="card-ph">
+                <div class="home-card-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">&#128167;</div>
+                <h2>pH Calculator</h2>
+                <p>Compute pH value from chemical formula and concentration with visual pH scale.</p>
+                <div class="home-card-tags">
+                    <span>HCl</span><span>NaOH</span><span>NH&#8323;</span>
+                </div>
+                <span class="home-card-arrow">&rarr;</span>
+            </a>
+
+            <!-- Molarity & Dilution -->
+            <a href="molarity.html" class="home-card" id="card-molarity">
+                <div class="home-card-icon" style="background: linear-gradient(135deg, #10b981, #059669);">&#9878;</div>
+                <h2>Molarity &amp; Dilution</h2>
+                <p>Calculate molarity from mass or solve dilution problems using C&#8321;V&#8321; = C&#8322;V&#8322;.</p>
+                <div class="home-card-tags">
+                    <span>M = n/V</span><span>C&#8321;V&#8321;=C&#8322;V&#8322;</span>
+                </div>
+                <span class="home-card-arrow">&rarr;</span>
+            </a>
+
+            <!-- Mass-Mole Converter -->
+            <a href="massmole.html" class="home-card" id="card-massmole">
+                <div class="home-card-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">&#9878;</div>
+                <h2>Mass &#8644; Mole Converter</h2>
+                <p>Convert between mass, moles, and number of particles using Avogadro's number.</p>
+                <div class="home-card-tags">
+                    <span>n = m/MW</span><span>N&#8336; = 6.022&times;10&sup2;&sup3;</span>
+                </div>
+                <span class="home-card-arrow">&rarr;</span>
+            </a>
+            <!-- Calculation History -->
+            <a href="history.html" class="home-card home-card-wide" id="card-history">
+                <div class="home-card-icon" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">&#128220;</div>
+                <h2>&#128203; Calculation History</h2>
+                <p>View, filter, and export all your past calculations. Data is saved locally in your browser.</p>
+                <div class="home-card-tags">
+                    <span>localStorage</span><span>Filter by type</span><span>Export JSON</span>
+                </div>
+                <span class="home-card-arrow">&rarr;</span>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>ChemCalc &mdash; Chemistry Project | Molecular Weight, pH, Molarity &amp; Mass-Mole Tools</p>
+    </footer>
+</body>
+
+</html>
